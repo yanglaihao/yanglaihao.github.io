@@ -377,6 +377,7 @@ assert.ok(script.includes("activeLabNoteYear"), "Lab Notes should support year f
 assert.ok(!script.includes('data-output-type^="award-"'), "Lab Notes should not duplicate the awards list by automatic aggregation");
 assert.ok(!script.includes('article[data-news-type="news"]'), "Lab Notes should not duplicate the news list by automatic aggregation");
 for (const title of [
+  "SoRoSim 软体机器人仿真工具箱",
   "《Nature Mechanical Engineering》主编苏梦颖博士讲座札记",
   "从贴得住到过得去：粘附如何支撑爬行机器人",
   "触觉不止于感知：扭矩如何进入灵巧操作",
@@ -385,6 +386,9 @@ for (const title of [
   "从新闻镜头回到工程现场",
 ]) {
   assert.ok(script.includes(title), `Lab Notes should include curated post: ${title}`);
+}
+for (const href of ["https://gvsrobotics.github.io/", "https://github.com/GVSRobotics/SoRoSim"]) {
+  assert.ok(script.includes(`href: "${href}"`), `Lab Notes should link to ${href}`);
 }
 assert.ok(script.includes("10.1109/LRA.2026.3664598"), "Lab Notes should link the 2026 RA-L K-Track adhesion paper from Zotero");
 assert.ok(script.includes("10.1109/LRA.2024.3484157"), "Lab Notes should link the 2024 RA-L rigid-soft suction cup paper from Zotero");
@@ -522,7 +526,7 @@ assert.ok(!html.includes("/.netlify/images?url="), "GitHub Pages deployment shou
 assert.ok(html.includes("busuanzi_value_site_pv"), "footer should expose site page-view statistics");
 assert.ok(html.includes("busuanzi_value_site_uv"), "footer should expose site visitor statistics");
 assert.ok(!html.includes("busuanzi.pure.mini.js"), "static site should not depend on the unresponsive Busuanzi data service");
-assert.ok(html.includes('src="script.js?v=20261130-cnki-metadata"'), "the homepage should load the current version of its script");
+assert.ok(html.includes('src="script.js?v=20261130-sorosim"'), "the homepage should load the current version of its script");
 assert.ok(script.includes("visitor-baseline.json?v=20261004-durable-counts"), "live statistics should load the saved historical baseline");
 assert.ok(script.includes("https://cdn.busuanzi.cc/api.php"), "future visits should use the persistence-verified active counter");
 assert.ok(script.includes("feigong-visitor-stats-history-v4"), "cached totals must be separated from unverified fallback data");

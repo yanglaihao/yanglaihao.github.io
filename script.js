@@ -1117,6 +1117,39 @@ function renderMedia(media) {
 
 const labNotePosts = [
   {
+    id: "sorosim",
+    date: "2026-11-30",
+    year: "2026",
+    minutes: 1,
+    categoryKey: "resource",
+    category: { zh: "开放资源", en: "Open Resources" },
+    title: { zh: "SoRoSim 软体机器人仿真工具箱", en: "SoRoSim toolbox for soft robot simulation" },
+    dek: {
+      zh: "用 GVS Robotics 的 MATLAB 工具箱模拟柔性臂在外力下的弯曲，或分析柔性臂与刚性连杆组合后的运动。",
+      en: "Use this MATLAB toolbox from GVS Robotics to simulate how a flexible arm bends under load or how it moves when coupled to rigid links.",
+    },
+    sections: [
+      {
+        heading: { zh: "GVS Robotics 项目主页", en: "GVS Robotics project directory" },
+        body: {
+          zh: "GVS Robotics 团队在主页上汇集了软体与刚柔混合机器人的开源工具。除了 SoRoSim，还可以找到用于碰撞检测的 iDCOL，以及用于求解绳驱连续体机器人内部绳索路径的 Implicit Routing。",
+          en: "The GVS Robotics team maintains a directory of open-source tools for soft and hybrid robots. Alongside SoRoSim, it lists iDCOL for collision detection and Implicit Routing for computing cable paths inside tendon-driven continuum robots.",
+        },
+      },
+      {
+        heading: { zh: "SoRoSim 建模与示例", en: "Models and examples in SoRoSim" },
+        body: {
+          zh: "SoRoSim 采用几何变应变（GVS）方法，用 Cosserat 杆描述柔性段的弯曲、扭转、伸缩和剪切。它支持开链、闭链和分支结构。GitHub 仓库提供 MATLAB 源码、使用手册和可载入运行的示例模型。",
+          en: "SoRoSim uses the geometric variable strain (GVS) approach. It models each flexible link as a Cosserat rod that can bend, twist, stretch and shear. You can assemble open chains, closed loops and branched structures. The GitHub repository includes MATLAB source code, a user guide and example models to run.",
+        },
+      },
+    ],
+    links: [
+      { label: { zh: "浏览 GVS Robotics 项目", en: "Browse GVS Robotics projects" }, href: "https://gvsrobotics.github.io/" },
+      { label: { zh: "获取 SoRoSim 源码与示例", en: "Get SoRoSim code and examples" }, href: "https://github.com/GVSRobotics/SoRoSim" },
+    ],
+  },
+  {
     id: "top-journal-writing",
     date: "2026-07-13",
     year: "2026",
@@ -1531,7 +1564,7 @@ function renderLabNotesFeed() {
             ${post.links.map((link) => `<a href="${escapeHtml(link.href)}" target="${link.href.startsWith("#") ? "_self" : "_blank"}" rel="${link.href.startsWith("#") ? "" : "noreferrer"}">${escapeHtml(link.label[currentLanguage])}</a>`).join("")}
           </div>
         </section>
-        <nav class="blog-post-nav" aria-label="Lab Notes navigation">
+        ${posts.length > 1 ? `<nav class="blog-post-nav" aria-label="Lab Notes navigation">
           <button type="button" data-lab-note-id="${escapeHtml(previous.id)}">
             <span>${escapeHtml(translations[currentLanguage]["blog.detail.previous"])}</span>
             <strong>${escapeHtml(previous.title[currentLanguage])}</strong>
@@ -1540,7 +1573,7 @@ function renderLabNotesFeed() {
             <span>${escapeHtml(translations[currentLanguage]["blog.detail.next"])}</span>
             <strong>${escapeHtml(next.title[currentLanguage])}</strong>
           </button>
-        </nav>
+        </nav>` : ""}
       </div>
     </div>
   `;
