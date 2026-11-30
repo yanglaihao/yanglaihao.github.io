@@ -522,7 +522,7 @@ assert.ok(!html.includes("/.netlify/images?url="), "GitHub Pages deployment shou
 assert.ok(html.includes("busuanzi_value_site_pv"), "footer should expose site page-view statistics");
 assert.ok(html.includes("busuanzi_value_site_uv"), "footer should expose site visitor statistics");
 assert.ok(!html.includes("busuanzi.pure.mini.js"), "static site should not depend on the unresponsive Busuanzi data service");
-assert.ok(html.includes('src="script.js?v=20261110-wyss-date"'), "restored counts should bypass the stale incident script");
+assert.ok(html.includes('src="script.js?v=20261130-publications"'), "restored counts should bypass the stale incident script");
 assert.ok(script.includes("visitor-baseline.json?v=20261004-durable-counts"), "live statistics should load the saved historical baseline");
 assert.ok(script.includes("https://cdn.busuanzi.cc/api.php"), "future visits should use the persistence-verified active counter");
 assert.ok(script.includes("feigong-visitor-stats-history-v4"), "cached totals must be separated from unverified fallback data");
@@ -546,7 +546,7 @@ assert.ok(script.includes('"一种用于管阵列巡检的五自由度爬杆机�
 assert.ok(script.includes('"首届“太行杯”航空动力创新大赛优胜奖"'), "English mode should translate the Taihang Cup award directly");
 
 const publicationCount = matchAll(/<article class="achievement" data-output-type="paper-/g).length;
-assert.equal(publicationCount, 108, `expected 108 classified representative publications after adding the flexible tactile review, found ${publicationCount}`);
+assert.equal(publicationCount, 111, `expected 111 classified representative publications, found ${publicationCount}`);
 assert.ok(html.includes('data-output-type="paper-sci"><div class="pub-year">2026</div><div class="pub-body"><p class="pub-venue">SCI 期刊 · International Journal of Mechanical Sciences'), "active-compliance robot paper should be listed as a 2026 SCI journal paper");
 assert.ok(html.includes("10.1016/j.ijmecsci.2026.112141"), "active-compliance robot publication, news, and highlight should keep the final DOI link");
 assert.ok(html.includes("Unified Active Compliance Enables Miniature Robots to Traverse Diverse Surfaces"), "active-compliance robot paper should use its final journal title");
