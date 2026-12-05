@@ -43,7 +43,7 @@ function saveStoredPreference(key, value) {
 let currentTheme = readStoredPreference("theme", "light");
 let currentLanguage = readStoredPreference("language", "zh");
 let researchRotation;
-let activeLabNoteId = "top-journal-writing";
+let activeLabNoteId = new URLSearchParams(window.location.search).get("note") || "continuum-dexterity";
 let activeLabNoteCategory = "all";
 let activeLabNoteYear = "all";
 let activeWelcomeHighlightIndex = 0;
@@ -1116,6 +1116,74 @@ function renderMedia(media) {
 }
 
 const labNotePosts = [
+  {
+    "id": "continuum-dexterity",
+    "date": "2026-12-05",
+    "year": "2026",
+    "minutes": 2,
+    "categoryKey": "research",
+    "category": {
+      "zh": "研究札记",
+      "en": "Research Note"
+    },
+    "title": {
+      "zh": "连续体机器人灵巧性怎样评估？从单绳扰动到保向微调",
+      "en": "Measuring continuum robot dexterity, from tendon perturbations to tip motion at a fixed orientation"
+    },
+    "dek": {
+      "zh": "同一台机器人到达同一个位置，探头可以转动和必须保持朝向时，末端还能移动的距离相差多少？",
+      "en": "At the same pose, how much tip travel is available when a probe can rotate freely, and how much remains when its axis must stay fixed?"
+    },
+    "media": {
+      "type": "video",
+      "src": "https://yanglaihao.github.io/continuum-robot-dexterity/continuum-robot-dexterity/Y2%E8%AE%B2%E8%A7%A3%E8%A7%86%E9%A2%91%E4%B8%8E%E9%9F%B3%E9%A2%91/%E4%BB%8E%E5%8D%95%E7%BB%B3%E6%89%B0%E5%8A%A8%E5%88%B0%E4%BF%9D%E5%90%91%E5%BE%AE%E8%B0%83_Y2.mp4"
+    },
+    "sections": [
+      {
+        "heading": {
+          "zh": "同一工作点，比较三种结果",
+          "en": "Three results at the same operating point"
+        },
+        "body": {
+          "zh": "在彭银冲 8＋8 结构的自重平衡算例中，每根绳的张力最多调节 0.05 N。力－位雅可比的条件数倒数为 0.04095，描述最弱与最强方向的增益比。在同一组张力边界下，沿 +x 的一阶可行行程为 0.4661 mm；加上保持工具轴方向的约束后，行程降至 0.0707 mm。因此对 0.25 mm 的微调要求，两种任务得到不同判断。",
+          "en": "In a gravity-loaded simulation of Peng Yinchong’s 8 + 8 design, each tendon tension could change by up to 0.05 N. The inverse condition number of the tension-to-tip-position Jacobian was 0.04095, the ratio of the weakest to the strongest directional gain. With the same tension limits, the first-order travel along +x was 0.4661 mm with the tool axis free and 0.0707 mm with it held fixed. Only the free-axis task met the 0.25 mm requirement in the linear model."
+        }
+      },
+      {
+        "heading": {
+          "zh": "跟着计算做一次",
+          "en": "Work through the calculation"
+        },
+        "body": {
+          "zh": "讲解网页收录 53 项指标与检验方法，可任选两项并排比较。在受载灵巧性专题里，可以换方向、调节张力预算，观察八根绳的位移贡献如何叠加，再把指令放回非线性模型检验。18 个独立方法页配有公式、逐步动画和中文语音。下载完整 HTML 后，断网也能计算和播放。",
+          "en": "Compare any two of the 53 metrics and tests. In the loaded-dexterity study, change the direction or tension budget, inspect the displacement contributed by each of the eight tendons, and compare the prediction with nonlinear replay. Eighteen method pages include equations, step-by-step animations and Mandarin narration. The Chinese-language HTML guide also works offline."
+        }
+      }
+    ],
+    "links": [
+      {
+        "label": {
+          "zh": "打开交互讲解网页",
+          "en": "Open the interactive guide (Chinese)"
+        },
+        "href": "https://yanglaihao.github.io/continuum-robot-dexterity/"
+      },
+      {
+        "label": {
+          "zh": "进入彭氏实验与保向微调专题",
+          "en": "Explore the loaded-dexterity study"
+        },
+        "href": "https://yanglaihao.github.io/continuum-robot-dexterity/#research"
+      },
+      {
+        "label": {
+          "zh": "下载完整离线 HTML",
+          "en": "Download the offline HTML"
+        },
+        "href": "https://yanglaihao.github.io/continuum-robot-dexterity/download/"
+      }
+    ]
+  },
   {
     id: "sorosim",
     date: "2026-11-30",
